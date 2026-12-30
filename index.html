@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyMedia</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101526;--panel:#1b2238;--line:#303a59;--text:#edf0fa;--mute:#98a3c3;--acc:#ffc857;--ink:#231a05;color-scheme:dark}
+[data-theme=light]{--bg:#f3f5fb;--panel:#fff;--line:#d5dbec;--text:#161d33;--mute:#5a6484;--acc:#3346c9;--ink:#fff;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'Be Vietnam Pro',system-ui,sans-serif;min-height:100vh}
+header,nav,#selbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px clamp(12px,3vw,32px)}
+header{padding-top:20px}h1{font-size:28px;letter-spacing:-.02em;margin:0 auto 0 0}
+input,select,button,.btn{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover,select:hover{border-color:var(--acc)}button:active,.btn:active{scale:.97}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#q{cursor:text;flex:0 1 380px;margin-right:auto}
+nav .on,.primary{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:500}
+nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+#stats{margin-left:auto;color:var(--mute)}
+#selbar{position:fixed;left:50%;translate:-50%;bottom:16px;z-index:3;width:max-content;max-width:95vw;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 40px #0008}
+#grid{display:flex;flex-wrap:wrap;gap:8px;padding:8px clamp(12px,3vw,32px) 120px}#grid::after{content:'';flex-grow:1e9}
+.card{position:relative;height:230px;flex:var(--r,1.33) 1 calc(var(--r,1.33)*230px);max-width:100%;background:var(--panel);border-radius:10px;overflow:hidden;content-visibility:auto}
+.card>button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}.card>button:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
+.card img,.card video{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.card input{position:absolute;top:10px;left:10px;width:20px;height:20px;accent-color:var(--acc);opacity:0}
+.card small{position:absolute;inset:auto 0 0;padding:18px 10px 6px;color:#fff;background:linear-gradient(transparent,#000c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0}
+.card:hover :is(small,input),.card:focus-within :is(small,input),.card input:checked{opacity:1}
+.card:has(input:checked){box-shadow:0 0 0 3px var(--acc)}
+@media(hover:none){.card :is(small,input){opacity:1}}
+@media(max-width:600px){.card{height:130px;flex-basis:calc(var(--r,1.33)*130px)}}
+#msg,#prog{position:fixed;right:16px;z-index:4;max-width:min(420px,92vw)}
+#msg{bottom:88px;margin:0;padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;white-space:pre-line;max-height:40vh;overflow:auto}#msg:empty{display:none}
+#prog{bottom:72px;width:320px;accent-color:var(--acc)}
+body.drag::after{content:'Thả ảnh, video hoặc file ZIP vào đây';position:fixed;inset:12px;z-index:9;display:grid;place-items:center;font-size:22px;border:3px dashed var(--acc);border-radius:20px;background:color-mix(in srgb,var(--bg) 92%,transparent);pointer-events:none}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px}
+#viewer{--panel:#1b2238;--line:#303a59;--text:#edf0fa;--acc:#ffc857;--ink:#231a05;color-scheme:dark;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#070a13}
+#viewer[open]{display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px}
+#name{flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stage{flex:1;min-height:0;display:flex;overflow:auto}#stage>*{margin:auto}#stage .fit,#stage video{max-width:100%;max-height:100%}
+#info{padding:0 16px;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
+@media(prefers-reduced-motion:no-preference){button,.btn,.card{transition:.15s}#viewer[open]{animation:in .18s}@keyframes in{from{opacity:0;scale:.98}}}
+</style></head><body>
+<header><h1>MyMedia</h1><input id="q" type="search" placeholder="Tìm theo tên file" aria-label="Tìm theo tên file">
+<button id="theme">Sáng / tối</button><label class="btn primary">Tải lên ảnh, video, ZIP<input id="pick" type="file" multiple accept="image/*,video/*,.mkv,.avi,.heic,.zip" hidden></label></header>
+<nav><button data-t="" class="on">Tất cả</button><button data-t="image">Ảnh</button><button data-t="video">Video</button><button data-t="fav">★ Yêu thích</button>
+<select id="folder" aria-label="Thư mục"></select>
+<select id="sort" aria-label="Sắp xếp"><option value="az">Tên A–Z</option><option value="za">Tên Z–A</option><option value="big">Lớn nhất</option><option value="small">Nhỏ nhất</option></select>
+<button id="all">Chọn tất cả</button><span id="stats"></span></nav>
+<div id="selbar" hidden><b id="count"></b><button id="zip">Tải xuống</button><button id="move">Chuyển thư mục</button><button id="del">Xóa</button><button id="clear">Bỏ chọn</button></div>
+<p id="msg" role="status"></p><progress id="prog" max="1" hidden></progress><main id="grid"></main>
+<dialog id="viewer"><div class="bar"><span id="name"></span><button id="fav">☆</button><button id="slide">Trình chiếu</button><button id="more">Chi tiết</button><button id="share">Chép liên kết</button><button id="ren">Đổi tên</button><button id="full">Toàn màn hình</button><a id="dl" class="btn primary">Tải xuống</a><button id="close">Đóng</button></div>
+<div id="stage"></div><div id="info" hidden></div><div class="bar"><button id="prev">‹ Trước</button><span id="tools"></span><button id="next">Sau ›</button></div></dialog>
+<dialog id="auth"><form method="dialog"><p>Để tải lên hoặc xóa, hãy dán GitHub token<br>(quyền Contents: Read and write cho riêng repo này).</p>
+<input id="token" type="password" autocomplete="off" aria-label="GitHub token"> <button value="ok">Tiếp tục</button> <button value="">Hủy</button></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+// Tự nhận diện từ địa chỉ USER.github.io/REPO. Dùng tên miền riêng thì điền tay 2 dòng đầu.
+const OWNER='' || location.hostname.split('.')[0];
+const REPO='' || location.pathname.split('/').filter((s,i,a)=>s&&!s.includes('.html'))[0] || location.hostname;
+const DIR='media', MAX=50*1024*1024, API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const IMG=/\.(jpe?g|png|webp|gif|bmp|tiff?|heic|heif|avif)$/i, VID=/\.(mp4|m4v|mov|webm|mkv|avi|mpe?g|3gp)$/i;
+const $=s=>document.querySelector(s), el=(t,p={})=>Object.assign(document.createElement(t),p);
+let files=[],view=[],type='',cur=0,token='',branch='',busy=false;const sel=new Set();
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let favs=new Set();try{favs=new Set(JSON.parse(store('favs:'+location.pathname)||'[]'))}catch{}
+const keep=()=>store('favs:'+location.pathname,JSON.stringify([...favs]));
+const src=f=>f.local||enc(f.path);
+const base=f=>f.path.split('/').pop();
+const dirOf=f=>f.path.slice(0,f.path.lastIndexOf('/'));
+const size=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
+let fade;const say=t=>{$('#msg').textContent=t;clearTimeout(fade);if(/^Đã /.test(t)&&!t.includes('\n'))fade=setTimeout(()=>$('#msg').textContent='',5000)};
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+async function gh(url,opt={}){
+  const headers={Accept:'application/vnd.github+json'};if(token)headers.Authorization='Bearer '+token;
+  const r=await fetch(API+url,{...opt,headers,cache:'no-store'});
+  if(!r.ok){if(r.status===401)token='';throw Error(r.status===403||r.status===429?'GitHub từ chối: token thiếu quyền hoặc đã vượt giới hạn lượt gọi':'GitHub báo lỗi '+r.status)}
+  return r.json();
+}
+async function load(){
+  say('Đang tải thư viện…');
+  try{
+    branch=(await gh('')).default_branch; // nếu Pages dùng nhánh khác, sửa ở đây
+    const t=await gh(`/git/trees/${branch}?recursive=1`);
+    files=t.tree.filter(x=>x.type==='blob'&&x.path.startsWith(DIR+'/')&&(IMG.test(x.path)||VID.test(x.path)));
+    say(files.length?'':'Chưa có file. Bấm "Tải lên" hoặc thêm file vào thư mục media của repo.');
+    folders();render();
+    const i=view.findIndex(f=>'#'+enc(f.path)===location.hash);if(i>=0)open(i);
+  }catch(e){say('Không đọc được thư viện. '+e.message+`\nĐang tìm repo ${OWNER}/${REPO}.`)}
+}
+function folders(){
+  const s=$('#folder'),old=s.value;s.replaceChildren(new Option('Mọi thư mục',''));
+  [...new Set(files.map(dirOf))].sort().forEach(d=>s.append(new Option(d,d)));
+  s.value=[...s.options].some(o=>o.value===old)?old:'';
+}
+const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;lazy.unobserve(e.target)}}),{rootMargin:'200px'});
+function render(){
+  const q=$('#q').value.normalize().toLowerCase(),d=$('#folder').value,s=$('#sort').value;
+  view=files.filter(f=>(!type||(type==='fav'?favs.has(f.path):(type==='image'?IMG:VID).test(f.path)))&&(!d||dirOf(f)===d)&&base(f).normalize().toLowerCase().includes(q))
+    .sort((a,b)=>s==='big'?b.size-a.size:s==='small'?a.size-b.size:base(a).localeCompare(base(b),'vi',{numeric:true})*(s==='za'?-1:1));
+  lazy.disconnect();
+  $('#stats').textContent=`${files.filter(f=>IMG.test(f.path)).length} ảnh, ${files.filter(f=>VID.test(f.path)).length} video, ${size(files.reduce((a,f)=>a+f.size,0))}`;
+  $('#grid').replaceChildren(...view.map((f,i)=>{
+    const c=el('div',{className:'card'}),b=el('button',{title:base(f),onclick:()=>open(i)});
+    const m=VID.test(f.path)?el('video',{muted:true,preload:'metadata',playsInline:true}):el('img',{alt:base(f)});
+    const fit=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;if(w&&h)c.style.setProperty('--r',Math.min(2.4,Math.max(.56,w/h)))};
+    m.onload=m.onloadedmetadata=fit;m.dataset.src=src(f)+(VID.test(f.path)?'#t=0.1':'');lazy.observe(m);b.append(m);
+    const box=el('input',{type:'checkbox',checked:sel.has(f.path),ariaLabel:'Chọn '+base(f)});
+    box.onchange=()=>{box.checked?sel.add(f.path):sel.delete(f.path);bar()};
+    c.append(b,el('small',{textContent:`${VID.test(f.path)?'▶ ':''}${base(f)} (${size(f.size)})`}),box);return c}));
+  bar();
+}
+function bar(){$('#selbar').hidden=!sel.size;$('#count').textContent=`Đã chọn ${sel.size} file`}
+function open(i){
+  if(!view.length)return;cur=(i+view.length)%view.length;const f=view[cur],video=VID.test(f.path);
+  $('#name').textContent=base(f);$('#dl').href=src(f);$('#dl').download=base(f);$('#tools').replaceChildren();
+  const m=video?el('video',{src:src(f),controls:true,autoplay:true,playsInline:true}):el('img',{src:src(f),alt:base(f),className:'fit'});
+  m.onerror=()=>$('#stage').replaceChildren(el('p',{textContent:'Chưa xem được: trình duyệt không hỗ trợ định dạng này, hoặc file vừa tải lên chưa được GitHub cập nhật (đợi vài phút).'}));
+  $('#stage').replaceChildren(m);
+  if(video){const s=el('select',{ariaLabel:'Tốc độ'});[.5,.75,1,1.25,1.5,2].forEach(x=>s.append(new Option(x+'x',x,x===1,x===1)));s.onchange=()=>m.playbackRate=+s.value;$('#tools').append(s)}
+  else{let z=0;const zoom=v=>{z=v&&Math.min(8,Math.max(.05,v));m.classList.toggle('fit',!z);m.style.width=z?m.naturalWidth*z+'px':''};
+    const now=()=>z||m.width/m.naturalWidth;
+    [['−',()=>zoom(now()/1.25)],['Vừa màn hình',()=>zoom(0)],['100%',()=>zoom(1)],['+',()=>zoom(now()*1.25)]].forEach(([t,fn])=>$('#tools').append(el('button',{textContent:t,onclick:fn})));
+    m.ondblclick=()=>zoom(z?0:1)}
+  $('#fav').textContent=favs.has(f.path)?'★':'☆';$('#info').replaceChildren();
+  const facts=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;
+    const p=el('p',{textContent:`${f.path}, ${size(f.size)} (${f.size.toLocaleString('vi')} byte)${w?`, ${w} × ${h}`:''}${m.duration?`, ${Math.round(m.duration)} giây`:''}`});
+    const b=el('button',{textContent:'Tính SHA-256',onclick:async()=>{b.textContent='Đang tính…';
+      try{const d=await crypto.subtle.digest('SHA-256',await(await fetch(src(f))).arrayBuffer());b.replaceWith([...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join(''))}catch{b.textContent='Không tính được'}}});
+    $('#info').replaceChildren(p,b)};
+  for(const k of [1,-1]){const n=view[(cur+k+view.length)%view.length];if(IMG.test(n.path))new Image().src=src(n)}
+  facts();m.onload=m.onloadedmetadata=facts;
+  if(!$('#viewer').open)$('#viewer').showModal();
+}
+function needToken(){
+  if(token)return Promise.resolve(true);
+  return new Promise(ok=>{const d=$('#auth');d.returnValue='';d.onclose=()=>{token=d.returnValue?$('#token').value.trim():'';$('#token').value='';ok(!!token)};d.showModal()});
+}
+const post=(path,body)=>new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('POST',API+path);
+  x.setRequestHeader('Authorization','Bearer '+token);x.setRequestHeader('Accept','application/vnd.github+json');
+  x.upload.onprogress=e=>$('#prog').value=e.loaded/e.total;
+  x.onload=()=>{if(x.status<300)return ok(JSON.parse(x.responseText));if(x.status===401)token='';no(Error('GitHub báo lỗi '+x.status))};
+  x.onerror=()=>no(Error('mất kết nối'));x.send(body)});
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const ok=n=>IMG.test(n)||VID.test(n);
+async function expand(list,errors){
+  const out=[];
+  for(const f of list){
+    if(!/\.zip$/i.test(f.name)){if(ok(f.name))out.push({rel:f.name,get:async()=>f});else errors.push(f.name+': không phải ảnh, video hay ZIP');continue}
+    say('Đang đọc '+f.name);
+    try{for(const e of Object.values((await JSZip.loadAsync(f)).files)){
+      const parts=e.name.split('/').filter(x=>x&&x!=='.'&&x!=='..'),n=parts.at(-1);
+      if(e.dir||!n||!ok(n)||parts.includes('__MACOSX')||n.startsWith('._'))continue;
+      out.push({rel:parts.join('/'),get:()=>e.async('blob')})}
+    }catch{errors.push(f.name+': không đọc được ZIP (file hỏng, có mật khẩu hoặc quá lớn)')}
+  }
+  return out;
+}
+async function upload(list){
+  if(busy||!list.length||!await needToken())return;busy=true;
+  const errors=[],dir=$('#folder').value||DIR;let pending=[],done=0;
+  const flush=async()=>{if(!pending.length)return;say('Đang lưu vào repo…');
+    await commit(pending.map(x=>entry(x.path,x.sha)),`Thêm ${pending.length} file`);
+    files.push(...pending);done+=pending.length;pending=[];folders();render()};
+  try{
+    const items=await expand(list,errors);
+    for(const [i,it] of items.entries()){
+      say(`Đang tải lên ${i+1}/${items.length}: ${it.rel}`);
+      try{
+        const blob=await it.get();
+        if(blob.size>MAX)throw Error('lớn hơn 50 MB, hãy đẩy bằng git');
+        $('#prog').hidden=false;$('#prog').value=0;
+        const {sha}=await post('/git/blobs',JSON.stringify({encoding:'base64',content:await b64(blob)}));
+        let path=`${dir}/${it.rel}`;const all=[...files,...pending];
+        if(all.some(x=>x.path===path&&x.sha===sha))continue;
+        for(let k=1;all.some(x=>x.path===path);k++)path=`${dir}/${it.rel}`.replace(/(\.[^.\/]+)$/,` (${k})$1`);
+        pending.push({path,sha,size:blob.size,local:URL.createObjectURL(blob)});
+      }catch(e){errors.push(`${it.rel}: ${e.message}`)}
+      if(pending.length>=25)await flush();
+    }
+    await flush();
+  }catch(e){errors.push('Chưa lưu được vào repo: '+e.message)}
+  busy=false;$('#prog').hidden=true;
+  say([`Đã thêm ${done} file. Trang công khai cập nhật sau vài phút.`,...errors].join('\n'));
+}
+async function commit(changes,message){
+  const post=(u,b,method='POST')=>gh(u,{method,body:JSON.stringify(b)});
+  const head=(await gh('/git/ref/heads/'+branch)).object.sha;
+  const tree=await post('/git/trees',{base_tree:(await gh('/git/commits/'+head)).tree.sha,tree:changes});
+  const c=await post('/git/commits',{message,tree:tree.sha,parents:[head]});
+  await post('/git/refs/heads/'+branch,{sha:c.sha},'PATCH');
+}
+const entry=(path,sha)=>({path,mode:'100644',type:'blob',sha});
+async function relocate(list,target){ // target(f): đường dẫn mới, null là xóa
+  if(busy||!await needToken())return false;
+  const plan=list.map(f=>[f,target(f)]).filter(([f,p])=>p!==f.path);
+  if(!plan.length)return false;
+  const names=plan.map(x=>x[1]).filter(Boolean);
+  if(names.some(p=>files.some(f=>f.path===p))||new Set(names).size<names.length){say('Trùng tên ở nơi đến, chưa thay đổi gì.');return false}
+  busy=true;say('Đang lưu thay đổi…');let ok=false;
+  try{
+    await commit(plan.flatMap(([f,p])=>p?[entry(p,f.sha),entry(f.path,null)]:[entry(f.path,null)]),'Cập nhật thư viện');
+    for(const [f,p] of plan){sel.delete(f.path);const had=favs.delete(f.path);
+      if(p){f.local=src(f);f.path=p;if(had)favs.add(p)}else files=files.filter(x=>x!==f)}
+    keep();say('Đã lưu. Trang công khai cập nhật sau vài phút.');ok=true;
+  }catch(e){say(e.message)}
+  busy=false;folders();render();return ok;
+}
+const picked=()=>files.filter(f=>sel.has(f.path));
+$('#del').onclick=()=>{if(confirm(`Xóa ${sel.size} file khỏi repo?`))relocate(picked(),()=>null)};
+$('#move').onclick=()=>{
+  const n=prompt('Tên thư mục đích (để trống là thư mục gốc). Tên mới sẽ tạo thư mục mới.');if(n===null)return;
+  const parts=n.split('/').map(x=>x.trim()).filter(x=>x&&x!=='.'&&x!=='..');
+  relocate(picked(),f=>[DIR,...parts,base(f)].join('/'));
+};
+const save=(href,name)=>el('a',{href,download:name}).click();
+$('#zip').onclick=async()=>{
+  const list=files.filter(f=>sel.has(f.path));
+  if(list.length===1)return save(src(list[0]),base(list[0]));
+  try{
+    const zip=new JSZip();
+    for(const [i,f] of list.entries()){say(`Đang gói ${i+1}/${list.length}`);const r=await fetch(src(f));if(!r.ok)throw Error(base(f));zip.file(f.path.slice(DIR.length+1),await r.blob())}
+    const url=URL.createObjectURL(await zip.generateAsync({type:'blob',compression:'STORE'}));
+    save(url,'mymedia.zip');setTimeout(()=>URL.revokeObjectURL(url),60000);say('Đã tạo file ZIP.');
+  }catch(e){say('Không tạo được ZIP: '+e.message)}
+};
+$('#pick').onchange=e=>{upload([...e.target.files]);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');upload([...e.dataTransfer.files])});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;sel.clear();document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#q').oninput=$('#folder').onchange=()=>{sel.clear();render()};$('#sort').onchange=render;
+$('#all').onclick=()=>{view.forEach(f=>sel.add(f.path));render()};
+$('#clear').onclick=()=>{sel.clear();render()};
+let timer=0;
+const stop=()=>{clearInterval(timer);timer=0;$('#slide').textContent='Trình chiếu'};
+$('#slide').onclick=()=>{if(timer)return stop();$('#slide').textContent='Dừng';
+  timer=setInterval(()=>{for(let k=1;k<=view.length;k++){const i=(cur+k)%view.length;if(IMG.test(view[i].path))return open(i)}},4000)};
+$('#fav').onclick=()=>{const p=view[cur].path;favs.has(p)?favs.delete(p):favs.add(p);keep();$('#fav').textContent=favs.has(p)?'★':'☆'};
+$('#more').onclick=()=>$('#info').hidden=!$('#info').hidden;
+$('#share').onclick=async()=>{const u=location.origin+location.pathname+'#'+enc(view[cur].path);
+  try{await navigator.clipboard.writeText(u);$('#share').textContent='Đã chép';setTimeout(()=>$('#share').textContent='Chép liên kết',2000)}catch{prompt('Liên kết:',u)}};
+$('#ren').onclick=async()=>{const f=view[cur],ext=base(f).slice(base(f).lastIndexOf('.'));
+  const n=prompt('Tên mới',base(f).slice(0,-ext.length))?.replace(/[\\/]/g,'').trim();if(!n)return;
+  $('#viewer').close();await relocate([f],()=>dirOf(f)+'/'+n+ext)};
+const theme=t=>{document.documentElement.dataset.theme=t;store('theme',t)};
+theme(store('theme')||'dark');
+$('#theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#close').onclick=()=>$('#viewer').close();
+$('#viewer').onclose=()=>{stop();$('#stage').replaceChildren();if(document.fullscreenElement)document.exitFullscreen()};
+$('#prev').onclick=()=>open(cur-1);$('#next').onclick=()=>open(cur+1);
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#viewer').requestFullscreen?.();
+addEventListener('keydown',e=>{if(!$('#viewer').open||e.target.matches('video,select'))return;if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+let x=null;$('#stage').ontouchstart=e=>x=e.target.matches('.fit')&&e.touches.length===1?e.touches[0].clientX:null;
+$('#stage').ontouchend=e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60)open(cur+(d<0?1:-1))};
+load();
+</script></body></html>
