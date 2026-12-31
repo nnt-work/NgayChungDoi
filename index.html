@@ -282,13 +282,16 @@ nav button,nav .btn{padding:5px 11px;font-size:.8rem}
   #stats{margin-left:0;width:100%}
 }
 
-/* Status */
+/* Status Toast (Lucian #435 inspired) */
 #msg{
-  position:fixed;right:16px;bottom:88px;z-index:85;max-width:min(420px,92vw);
-  margin:0;padding:10px 16px;
-  background:var(--ux-surface);border:1px solid var(--ux-line-2);border-radius:12px;
-  box-shadow:0 10px 28px var(--ux-shadow);white-space:pre-line;max-height:40vh;overflow:auto;
+  position:fixed;right:16px;bottom:22px;z-index:85;max-width:min(380px,92vw);
+  margin:0;padding:11px 16px;
+  background:var(--ux-surface);border:1px solid var(--ux-line-2);border-radius:14px;
+  box-shadow:0 14px 30px -14px var(--ux-shadow-strong),0 2px 6px -2px var(--ux-shadow);
+  white-space:pre-line;max-height:40vh;overflow:auto;font-weight:500;font-size:.86rem;
+  animation:toastIn .4s var(--ux-spring);
 }
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
 #msg:empty{display:none}
 
 /* Dialogs */
@@ -565,7 +568,11 @@ $('#close').onclick=()=>$('#viewer').close();
 $('#viewer').onclose=()=>{$('#stage').replaceChildren();if(document.fullscreenElement)document.exitFullscreen()};
 $('#prev').onclick=()=>open(cur-1);$('#next').onclick=()=>open(cur+1);
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#viewer').requestFullscreen?.();
-addEventListener('keydown',e=>{if(!$('#viewer').open||e.target.matches('video,select'))return;if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();$('#q').focus();$('#q').select();return}
+  if(!$('#viewer').open||e.target.matches('video,select'))return;
+  if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1);
+});
 let x=null;$('#stage').ontouchstart=e=>x=e.target.matches('.fit')&&e.touches.length===1?e.touches[0].clientX:null;
 $('#stage').ontouchend=e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60)open(cur+(d<0?1:-1))};
 
