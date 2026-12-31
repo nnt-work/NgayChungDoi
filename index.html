@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ngày Chung Đôi · 12-4 Minh - Thư</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -26,6 +26,7 @@
   --ux-shadow-strong:rgba(58,36,20,.22);
   --ux-ease:cubic-bezier(.2,.8,.2,1);
   --ux-spring:cubic-bezier(.34,1.45,.64,1);
+  --card-h:220px;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -78,7 +79,7 @@ body>*:not(#starfield-bg){position:relative;z-index:1}
   border-bottom:1px solid var(--ux-line);
 }
 .topbar-inner{
-  max-width:1240px;margin:0 auto;
+  max-width:1280px;margin:0 auto;
   padding:10px clamp(12px,3vw,28px);
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
@@ -94,7 +95,7 @@ body>*:not(#starfield-bg){position:relative;z-index:1}
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;
 }
 #q{
-  cursor:text;flex:0 1 260px;min-width:150px;
+  cursor:text;flex:0 1 240px;min-width:140px;
   background:var(--ux-surface-2);color:var(--ux-ink);
   border:1px solid var(--ux-line-2);border-radius:999px;padding:7px 14px;
   font:inherit;transition:border-color .15s,box-shadow .15s;
@@ -139,6 +140,39 @@ nav .on:hover,.primary:hover{
   box-shadow:0 0 0 3px var(--ux-accent-soft);
 }
 
+/* Lucian #419 Hero Section */
+.u419-hero{
+  max-width:1280px;margin:0 auto;
+  padding:22px clamp(12px,3vw,28px) 8px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+}
+.u419-pill{
+  display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 3px;
+  border-radius:99px;background:var(--ux-surface);
+  box-shadow:0 0 0 1px var(--ux-line-2),0 2px 6px var(--ux-shadow);
+  font-size:11.5px;font-weight:600;color:var(--ux-ink-2);
+}
+.u419-pill b{
+  display:flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;
+  background:linear-gradient(135deg,var(--ux-accent),var(--ux-accent-2));
+  color:var(--ux-accent-ink);font-size:10.5px;font-weight:700;
+}
+.u419-hero h1{
+  margin:2px 0 0;font-size:clamp(1.6rem,3.5vw,2.35rem);line-height:1.15;font-weight:800;letter-spacing:-.03em;
+}
+.u419-w{display:inline-block;overflow:hidden;vertical-align:top}
+.u419-w>span{
+  display:inline-block;transform:translateY(105%) rotate(3deg);transform-origin:0 100%;
+  animation:u419-word .85s cubic-bezier(.25,1.35,.45,1) forwards;
+  animation-delay:calc(.08s + var(--i) * 65ms);
+}
+@keyframes u419-word{to{transform:none}}
+.u419-w.gr>span{
+  background:linear-gradient(100deg,var(--ux-accent),var(--ux-accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.u419-sub{margin:0;font-size:.92rem;color:var(--ux-ink-2)}
+
 /* Lucian #447 Day-Night Toggle */
 .u447{position:relative;width:80px;height:34px;flex:none}
 .u447-sc{position:absolute;left:50%;top:50%;width:176px;height:74px;transform:translate(-50%,-50%) scale(.44);transform-origin:center}
@@ -175,13 +209,23 @@ nav .on:hover,.primary:hover{
 .u447-b[aria-checked="true"] .u447-cl{transform:translateY(56px);transition-delay:0s}
 .u447-b[aria-checked="true"] .u447-sr{opacity:1;transform:none;transition-delay:.15s}
 
-/* Filter Nav & Selection Bar */
+/* Filter Nav & Flexible Size Control */
 nav{
-  max-width:1240px;margin:0 auto;
+  max-width:1280px;margin:0 auto;
   display:flex;gap:8px;align-items:center;flex-wrap:wrap;
-  padding:12px clamp(12px,3vw,28px);
+  padding:10px clamp(12px,3vw,28px) 14px;
+}
+.size-ctrl{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 12px;border-radius:999px;
+  background:var(--ux-surface-2);border:1px solid var(--ux-line-2);
+  font-size:.82rem;color:var(--ux-ink-2);font-weight:600;
+}
+.size-ctrl input[type="range"]{
+  padding:0;border:0;background:transparent;width:110px;accent-color:var(--ux-accent);cursor:pointer;
 }
 #stats{margin-left:auto;color:var(--ux-ink-3);font-size:.84rem;font-weight:500}
+
 #selbar{
   position:fixed;left:50%;translate:-50%;bottom:18px;z-index:80;
   width:max-content;max-width:95vw;
@@ -192,18 +236,21 @@ nav{
   backdrop-filter:blur(12px);
 }
 
-/* Gallery Grid */
+/* Flexible Gallery Grid */
 #grid{
-  max-width:1240px;margin:0 auto;
+  max-width:1280px;margin:0 auto;
   display:flex;flex-wrap:wrap;gap:10px;
-  padding:6px clamp(12px,3vw,28px) 120px;
+  padding:4px clamp(12px,3vw,28px) 120px;
 }
 #grid::after{content:'';flex-grow:1e9}
 .card{
-  position:relative;height:230px;flex:var(--r,1.33) 1 calc(var(--r,1.33)*230px);max-width:100%;
+  position:relative;
+  height:var(--card-h,220px);
+  flex:var(--r,1.33) 1 calc(var(--r,1.33) * var(--card-h,220px));
+  max-width:100%;
   background:var(--ux-surface-2);border:1px solid var(--ux-line);border-radius:12px;
   overflow:hidden;content-visibility:auto;
-  transition:transform .18s var(--ux-ease),border-color .18s,box-shadow .18s;
+  transition:transform .2s var(--ux-ease),border-color .2s,box-shadow .2s;
 }
 .card:hover{
   border-color:var(--ux-accent);transform:translateY(-2px);
@@ -211,7 +258,8 @@ nav{
 }
 .card>button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
 .card>button:focus-visible{box-shadow:inset 0 0 0 3px var(--ux-accent)}
-.card img,.card video{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.card img,.card video{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .35s var(--ux-ease)}
+.card:hover img{transform:scale(1.03)}
 .card input{position:absolute;top:10px;left:10px;width:20px;height:20px;accent-color:var(--ux-accent);opacity:0;padding:0}
 .card small{
   position:absolute;inset:auto 0 0;padding:20px 10px 7px;color:#fff;
@@ -222,25 +270,18 @@ nav{
 .card:has(input:checked){box-shadow:0 0 0 3px var(--ux-accent)}
 @media(hover:none){.card :is(small,input){opacity:1}}
 @media(max-width:600px){
-  .card{height:136px;flex-basis:calc(var(--r,1.33)*136px)}
   .topbar{position:static}
+  .size-ctrl input[type="range"]{width:80px}
 }
 
-/* Status & Progress */
-#msg,#prog{position:fixed;right:16px;z-index:85;max-width:min(420px,92vw)}
+/* Status */
 #msg{
-  bottom:88px;margin:0;padding:10px 16px;
+  position:fixed;right:16px;bottom:88px;z-index:85;max-width:min(420px,92vw);
+  margin:0;padding:10px 16px;
   background:var(--ux-surface);border:1px solid var(--ux-line-2);border-radius:12px;
   box-shadow:0 10px 28px var(--ux-shadow);white-space:pre-line;max-height:40vh;overflow:auto;
 }
 #msg:empty{display:none}
-#prog{bottom:72px;width:320px;accent-color:var(--ux-accent)}
-body.drag::after{
-  content:'Thả ảnh, video hoặc file ZIP vào đây';
-  position:fixed;inset:12px;z-index:99;display:grid;place-items:center;font-size:20px;font-weight:600;
-  border:3px dashed var(--ux-accent);border-radius:20px;
-  background:var(--ux-glass);backdrop-filter:blur(8px);pointer-events:none;
-}
 
 /* Dialogs */
 dialog{
@@ -274,7 +315,7 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 #yt-music-holder{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;overflow:hidden}
 
 @media(prefers-reduced-motion:reduce){
-  button,.btn,.card{transition:none!important}
+  button,.btn,.card,.u419-w>span{transition:none!important;animation:none!important;transform:none!important}
 }
 </style>
 </head>
@@ -288,10 +329,9 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
       <span class="brand-tag">12-4 Minh - Thư</span>
     </div>
     <div class="top-actions">
-      <input id="q" type="search" placeholder="Tìm theo tên file..." aria-label="Tìm theo tên file">
+      <input id="q" type="search" placeholder="Tìm theo tên ảnh..." aria-label="Tìm theo tên ảnh">
       <button id="btnVideo" class="btn-sm" type="button" title="Xem thước phim ngày chung đôi">🎬 Thước phim ngày chung đôi</button>
       <button id="btnMusic" class="btn-sm" type="button" title="Bật / tắt nhạc nền">🎵 Nhạc nền</button>
-      <label class="btn primary">Tải lên<input id="pick" type="file" multiple accept="image/*,video/*,.mkv,.avi,.heic,.zip" hidden></label>
       <div class="u447">
         <div class="u447-sc">
           <button id="theme" class="u447-b" type="button" role="switch" aria-checked="false" aria-label="Chuyển giao diện sáng / tối">
@@ -308,11 +348,21 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
   </div>
 </header>
 
+<section class="u419-hero">
+  <span class="u419-pill"><b>Album</b><span>Kỷ niệm 12-4 Minh - Thư</span></span>
+  <h1>
+    <span class="u419-w"><span style="--i:0">Khoảnh</span></span>
+    <span class="u419-w"><span style="--i:1">khắc</span></span>
+    <span class="u419-w"><span style="--i:2">ngày</span></span>
+    <span class="u419-w gr"><span style="--i:3">chung đôi</span></span>
+  </h1>
+  <p class="u419-sub">Kéo thanh kích thước bên dưới để xem nhiều ảnh cùng lúc hoặc phóng to từng tấm tùy thích.</p>
+</section>
+
 <nav>
   <button data-t="" class="on">Tất cả</button>
   <button data-t="image">Ảnh</button>
   <button data-t="video">Video</button>
-  <button data-t="fav">★ Yêu thích</button>
   <select id="folder" aria-label="Thư mục"></select>
   <select id="sort" aria-label="Sắp xếp">
     <option value="az">Tên A–Z</option>
@@ -320,6 +370,11 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
     <option value="big">Lớn nhất</option>
     <option value="small">Nhỏ nhất</option>
   </select>
+  <label class="size-ctrl" title="Điều chỉnh kích thước hiển thị ảnh">
+    <span>Cỡ ảnh</span>
+    <input id="gridSize" type="range" min="90" max="380" value="220" step="10" aria-label="Kích thước ảnh">
+    <span id="gridSizeVal">220px</span>
+  </label>
   <button id="all">Chọn tất cả</button>
   <span id="stats"></span>
 </nav>
@@ -327,23 +382,18 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 <div id="selbar" hidden>
   <b id="count"></b>
   <button id="zip">Tải xuống</button>
-  <button id="move">Chuyển thư mục</button>
-  <button id="del">Xóa</button>
   <button id="clear">Bỏ chọn</button>
 </div>
 
 <p id="msg" role="status"></p>
-<progress id="prog" max="1" hidden></progress>
 <main id="grid"></main>
 
 <dialog id="viewer">
   <div class="bar">
     <span id="name"></span>
-    <button id="fav">☆</button>
     <button id="slide">Trình chiếu</button>
     <button id="more">Chi tiết</button>
     <button id="share">Chép liên kết</button>
-    <button id="ren">Đổi tên</button>
     <button id="full">Toàn màn hình</button>
     <a id="dl" class="btn primary">Tải xuống</a>
     <button id="close">Đóng</button>
@@ -367,40 +417,27 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
   </div>
 </dialog>
 
-<dialog id="auth">
-  <form method="dialog">
-    <p>Để tải lên hoặc xóa, hãy dán GitHub token<br>(quyền Contents: Read and write cho riêng repo này).</p>
-    <input id="token" type="password" autocomplete="off" aria-label="GitHub token">
-    <button value="ok">Tiếp tục</button>
-    <button value="">Hủy</button>
-  </form>
-</dialog>
-
 <div id="yt-music-holder"><div id="yt-music-player"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const OWNER='' || location.hostname.split('.')[0];
 const REPO='' || location.pathname.split('/').filter((s,i,a)=>s&&!s.includes('.html'))[0] || location.hostname;
-const DIR='media', MAX=50*1024*1024, API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const DIR='media', API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 const IMG=/\.(jpe?g|png|webp|gif|bmp|tiff?|heic|heif|avif)$/i, VID=/\.(mp4|m4v|mov|webm|mkv|avi|mpe?g|3gp)$/i;
 const $=s=>document.querySelector(s), el=(t,p={})=>Object.assign(document.createElement(t),p);
-let files=[],view=[],type='',cur=0,token='',branch='',busy=false;const sel=new Set();
+let files=[],view=[],type='',cur=0,branch='';const sel=new Set();
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-let favs=new Set();try{favs=new Set(JSON.parse(store('favs:'+location.pathname)||'[]'))}catch{}
-const keep=()=>store('favs:'+location.pathname,JSON.stringify([...favs]));
-const src=f=>f.local||enc(f.path);
+const src=f=>enc(f.path);
 const base=f=>f.path.split('/').pop();
 const dirOf=f=>f.path.slice(0,f.path.lastIndexOf('/'));
 const size=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
 let fade;const say=t=>{$('#msg').textContent=t;clearTimeout(fade);if(/^Đã /.test(t)&&!t.includes('\n'))fade=setTimeout(()=>$('#msg').textContent='',5000)};
-addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
 
-async function gh(url,opt={}){
-  const headers={Accept:'application/vnd.github+json'};if(token)headers.Authorization='Bearer '+token;
-  const r=await fetch(API+url,{...opt,headers,cache:'no-store'});
-  if(!r.ok){if(r.status===401)token='';throw Error(r.status===403||r.status===429?'GitHub từ chối: token thiếu quyền hoặc đã vượt giới hạn lượt gọi':'GitHub báo lỗi '+r.status)}
+async function gh(url){
+  const r=await fetch(API+url,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!r.ok)throw Error('GitHub báo lỗi '+r.status);
   return r.json();
 }
 async function load(){
@@ -409,7 +446,7 @@ async function load(){
     branch=(await gh('')).default_branch;
     const t=await gh(`/git/trees/${branch}?recursive=1`);
     files=t.tree.filter(x=>x.type==='blob'&&x.path.startsWith(DIR+'/')&&(IMG.test(x.path)||VID.test(x.path)));
-    say(files.length?'':'Chưa có file. Bấm "Tải lên" hoặc thêm file vào thư mục media của repo.');
+    say(files.length?'':'Chưa có file trong thư mục media.');
     folders();render();
     const i=view.findIndex(f=>'#'+enc(f.path)===location.hash);if(i>=0)open(i);
   }catch(e){say('Không đọc được thư viện. '+e.message+`\nĐang tìm repo ${OWNER}/${REPO}.`)}
@@ -422,7 +459,7 @@ function folders(){
 const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;lazy.unobserve(e.target)}}),{rootMargin:'200px'});
 function render(){
   const q=$('#q').value.normalize().toLowerCase(),d=$('#folder').value,s=$('#sort').value;
-  view=files.filter(f=>(!type||(type==='fav'?favs.has(f.path):(type==='image'?IMG:VID).test(f.path)))&&(!d||dirOf(f)===d)&&base(f).normalize().toLowerCase().includes(q))
+  view=files.filter(f=>(!type||(type==='image'?IMG:VID).test(f.path))&&(!d||dirOf(f)===d)&&base(f).normalize().toLowerCase().includes(q))
     .sort((a,b)=>s==='big'?b.size-a.size:s==='small'?a.size-b.size:base(a).localeCompare(base(b),'vi',{numeric:true})*(s==='za'?-1:1));
   lazy.disconnect();
   $('#stats').textContent=`${files.filter(f=>IMG.test(f.path)).length} ảnh, ${files.filter(f=>VID.test(f.path)).length} video, ${size(files.reduce((a,f)=>a+f.size,0))}`;
@@ -441,104 +478,22 @@ function open(i){
   if(!view.length)return;cur=(i+view.length)%view.length;const f=view[cur],video=VID.test(f.path);
   $('#name').textContent=base(f);$('#dl').href=src(f);$('#dl').download=base(f);$('#tools').replaceChildren();
   const m=video?el('video',{src:src(f),controls:true,autoplay:true,playsInline:true}):el('img',{src:src(f),alt:base(f),className:'fit'});
-  m.onerror=()=>$('#stage').replaceChildren(el('p',{textContent:'Chưa xem được: trình duyệt không hỗ trợ định dạng này, hoặc file vừa tải lên chưa được GitHub cập nhật (đợi vài phút).'}));
+  m.onerror=()=>$('#stage').replaceChildren(el('p',{textContent:'Chưa xem được: trình duyệt không hỗ trợ định dạng này.'}));
   $('#stage').replaceChildren(m);
   if(video){const s=el('select',{ariaLabel:'Tốc độ'});[.5,.75,1,1.25,1.5,2].forEach(x=>s.append(new Option(x+'x',x,x===1,x===1)));s.onchange=()=>m.playbackRate=+s.value;$('#tools').append(s)}
   else{let z=0;const zoom=v=>{z=v&&Math.min(8,Math.max(.05,v));m.classList.toggle('fit',!z);m.style.width=z?m.naturalWidth*z+'px':''};
     const now=()=>z||m.width/m.naturalWidth;
     [['−',()=>zoom(now()/1.25)],['Vừa màn hình',()=>zoom(0)],['100%',()=>zoom(1)],['+',()=>zoom(now()*1.25)]].forEach(([t,fn])=>$('#tools').append(el('button',{textContent:t,onclick:fn})));
     m.ondblclick=()=>zoom(z?0:1)}
-  $('#fav').textContent=favs.has(f.path)?'★':'☆';$('#info').replaceChildren();
+  $('#info').replaceChildren();
   const facts=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;
     const p=el('p',{textContent:`${f.path}, ${size(f.size)} (${f.size.toLocaleString('vi')} byte)${w?`, ${w} × ${h}`:''}${m.duration?`, ${Math.round(m.duration)} giây`:''}`});
-    const b=el('button',{textContent:'Tính SHA-256',onclick:async()=>{b.textContent='Đang tính…';
-      try{const d=await crypto.subtle.digest('SHA-256',await(await fetch(src(f))).arrayBuffer());b.replaceWith([...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join(''))}catch{b.textContent='Không tính được'}}});
-    $('#info').replaceChildren(p,b)};
+    $('#info').replaceChildren(p)};
   for(const k of [1,-1]){const n=view[(cur+k+view.length)%view.length];if(IMG.test(n.path))new Image().src=src(n)}
   facts();m.onload=m.onloadedmetadata=facts;
   if(!$('#viewer').open)$('#viewer').showModal();
 }
-function needToken(){
-  if(token)return Promise.resolve(true);
-  return new Promise(ok=>{const d=$('#auth');d.returnValue='';d.onclose=()=>{token=d.returnValue?$('#token').value.trim():'';$('#token').value='';ok(!!token)};d.showModal()});
-}
-const post=(path,body)=>new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('POST',API+path);
-  x.setRequestHeader('Authorization','Bearer '+token);x.setRequestHeader('Accept','application/vnd.github+json');
-  x.upload.onprogress=e=>$('#prog').value=e.loaded/e.total;
-  x.onload=()=>{if(x.status<300)return ok(JSON.parse(x.responseText));if(x.status===401)token='';no(Error('GitHub báo lỗi '+x.status))};
-  x.onerror=()=>no(Error('mất kết nối'));x.send(body)});
-const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
-const ok=n=>IMG.test(n)||VID.test(n);
-async function expand(list,errors){
-  const out=[];
-  for(const f of list){
-    if(!/\.zip$/i.test(f.name)){if(ok(f.name))out.push({rel:f.name,get:async()=>f});else errors.push(f.name+': không phải ảnh, video hay ZIP');continue}
-    say('Đang đọc '+f.name);
-    try{for(const e of Object.values((await JSZip.loadAsync(f)).files)){
-      const parts=e.name.split('/').filter(x=>x&&x!=='.'&&x!=='..'),n=parts.at(-1);
-      if(e.dir||!n||!ok(n)||parts.includes('__MACOSX')||n.startsWith('._'))continue;
-      out.push({rel:parts.join('/'),get:()=>e.async('blob')})}
-    }catch{errors.push(f.name+': không đọc được ZIP (file hỏng, có mật khẩu hoặc quá lớn)')}
-  }
-  return out;
-}
-async function upload(list){
-  if(busy||!list.length||!await needToken())return;busy=true;
-  const errors=[],dir=$('#folder').value||DIR;let pending=[],done=0;
-  const flush=async()=>{if(!pending.length)return;say('Đang lưu vào repo…');
-    await commit(pending.map(x=>entry(x.path,x.sha)),`Thêm ${pending.length} file`);
-    files.push(...pending);done+=pending.length;pending=[];folders();render()};
-  try{
-    const items=await expand(list,errors);
-    for(const [i,it] of items.entries()){
-      say(`Đang tải lên ${i+1}/${items.length}: ${it.rel}`);
-      try{
-        const blob=await it.get();
-        if(blob.size>MAX)throw Error('lớn hơn 50 MB, hãy đẩy bằng git');
-        $('#prog').hidden=false;$('#prog').value=0;
-        const {sha}=await post('/git/blobs',JSON.stringify({encoding:'base64',content:await b64(blob)}));
-        let path=`${dir}/${it.rel}`;const all=[...files,...pending];
-        if(all.some(x=>x.path===path&&x.sha===sha))continue;
-        for(let k=1;all.some(x=>x.path===path);k++)path=`${dir}/${it.rel}`.replace(/(\.[^.\/]+)$/,` (${k})$1`);
-        pending.push({path,sha,size:blob.size,local:URL.createObjectURL(blob)});
-      }catch(e){errors.push(`${it.rel}: ${e.message}`)}
-      if(pending.length>=25)await flush();
-    }
-    await flush();
-  }catch(e){errors.push('Chưa lưu được vào repo: '+e.message)}
-  busy=false;$('#prog').hidden=true;
-  say([`Đã thêm ${done} file. Trang công khai cập nhật sau vài phút.`,...errors].join('\n'));
-}
-async function commit(changes,message){
-  const post=(u,b,method='POST')=>gh(u,{method,body:JSON.stringify(b)});
-  const head=(await gh('/git/ref/heads/'+branch)).object.sha;
-  const tree=await post('/git/trees',{base_tree:(await gh('/git/commits/'+head)).tree.sha,tree:changes});
-  const c=await post('/git/commits',{message,tree:tree.sha,parents:[head]});
-  await post('/git/refs/heads/'+branch,{sha:c.sha},'PATCH');
-}
-const entry=(path,sha)=>({path,mode:'100644',type:'blob',sha});
-async function relocate(list,target){
-  if(busy||!await needToken())return false;
-  const plan=list.map(f=>[f,target(f)]).filter(([f,p])=>p!==f.path);
-  if(!plan.length)return false;
-  const names=plan.map(x=>x[1]).filter(Boolean);
-  if(names.some(p=>files.some(f=>f.path===p))||new Set(names).size<names.length){say('Trùng tên ở nơi đến, chưa thay đổi gì.');return false}
-  busy=true;say('Đang lưu thay đổi…');let ok=false;
-  try{
-    await commit(plan.flatMap(([f,p])=>p?[entry(p,f.sha),entry(f.path,null)]:[entry(f.path,null)]),'Cập nhật thư viện');
-    for(const [f,p] of plan){sel.delete(f.path);const had=favs.delete(f.path);
-      if(p){f.local=src(f);f.path=p;if(had)favs.add(p)}else files=files.filter(x=>x!==f)}
-    keep();say('Đã lưu. Trang công khai cập nhật sau vài phút.');ok=true;
-  }catch(e){say(e.message)}
-  busy=false;folders();render();return ok;
-}
-const picked=()=>files.filter(f=>sel.has(f.path));
-$('#del').onclick=()=>{if(confirm(`Xóa ${sel.size} file khỏi repo?`))relocate(picked(),()=>null)};
-$('#move').onclick=()=>{
-  const n=prompt('Tên thư mục đích (để trống là thư mục gốc). Tên mới sẽ tạo thư mục mới.');if(n===null)return;
-  const parts=n.split('/').map(x=>x.trim()).filter(x=>x&&x!=='.'&&x!=='..');
-  relocate(picked(),f=>[DIR,...parts,base(f)].join('/'));
-};
+
 const save=(href,name)=>el('a',{href,download:name}).click();
 $('#zip').onclick=async()=>{
   const list=files.filter(f=>sel.has(f.path));
@@ -550,25 +505,29 @@ $('#zip').onclick=async()=>{
     save(url,'ngay-chung-doi.zip');setTimeout(()=>URL.revokeObjectURL(url),60000);say('Đã tạo file ZIP.');
   }catch(e){say('Không tạo được ZIP: '+e.message)}
 };
-$('#pick').onchange=e=>{upload([...e.target.files]);e.target.value=''};
-addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
-addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
-addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');upload([...e.dataTransfer.files])});
+
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;sel.clear();document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));render()});
 $('#q').oninput=$('#folder').onchange=()=>{sel.clear();render()};$('#sort').onchange=render;
 $('#all').onclick=()=>{view.forEach(f=>sel.add(f.path));render()};
 $('#clear').onclick=()=>{sel.clear();render()};
+
+/* Flexible Grid Size */
+const gridSize=$('#gridSize'),gridSizeVal=$('#gridSizeVal');
+const setGridSize=v=>{
+  document.documentElement.style.setProperty('--card-h',v+'px');
+  gridSize.value=v;gridSizeVal.textContent=v+'px';
+  store('gridSize',v);
+};
+setGridSize(store('gridSize')||220);
+gridSize.oninput=e=>setGridSize(e.target.value);
+
 let timer=0;
 const stop=()=>{clearInterval(timer);timer=0;$('#slide').textContent='Trình chiếu'};
 $('#slide').onclick=()=>{if(timer)return stop();$('#slide').textContent='Dừng';
   timer=setInterval(()=>{for(let k=1;k<=view.length;k++){const i=(cur+k)%view.length;if(IMG.test(view[i].path))return open(i)}},4000)};
-$('#fav').onclick=()=>{const p=view[cur].path;favs.has(p)?favs.delete(p):favs.add(p);keep();$('#fav').textContent=favs.has(p)?'★':'☆'};
 $('#more').onclick=()=>$('#info').hidden=!$('#info').hidden;
 $('#share').onclick=async()=>{const u=location.origin+location.pathname+'#'+enc(view[cur].path);
   try{await navigator.clipboard.writeText(u);$('#share').textContent='Đã chép';setTimeout(()=>$('#share').textContent='Chép liên kết',2000)}catch{prompt('Liên kết:',u)}};
-$('#ren').onclick=async()=>{const f=view[cur],ext=base(f).slice(base(f).lastIndexOf('.'));
-  const n=prompt('Tên mới',base(f).slice(0,-ext.length))?.replace(/[\\/]/g,'').trim();if(!n)return;
-  $('#viewer').close();await relocate([f],()=>dirOf(f)+'/'+n+ext)};
 
 /* Theme (Lucian #447) */
 const theme=t=>{
