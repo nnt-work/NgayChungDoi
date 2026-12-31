@@ -331,19 +331,30 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 <div id="starfield-bg" aria-hidden="true"></div>
 
 <header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <span>Ngày Chung Đôi</span>
-      <span class="brand-tag">12-4 Minh - Thư</span>
+  <div class="topbar-inner" style="max-width:100%;padding:8px 14px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">
+    <div class="brand" style="font-size:.9rem">
+      <span>Ngày chung đôi (11,12-4-2026) Lê Minh &amp; Minh Thư</span>
     </div>
-    <div class="top-actions">
-      <input id="q" type="search" placeholder="Tìm theo tên ảnh..." aria-label="Tìm theo tên ảnh">
-      <a class="btn primary" style="padding:5px 11px;font-size:.78rem" href="https://leminhminhthu.my.canva.site/ngaychungdoi" target="_blank" rel="noopener">💌 Thiệp Cưới</a>
-      <button id="shareWeb" class="btn-sm" type="button" title="Chia sẻ liên kết trang web">🔗 Chia sẻ</button>
-      <button id="dashFull" class="btn-sm" type="button" title="Xem toàn màn hình">⛶ Toàn màn hình</button>
+    <div class="top-actions" style="flex-wrap:nowrap;gap:5px">
+      <select id="catSel" aria-label="Chọn thư mục" style="padding:5px 10px;font-size:.78rem">
+        <option value="all">Tất cả</option>
+        <option value="cuoi">💍 Cưới</option>
+        <option value="setup">✨ Setup</option>
+        <option value="pq">🏝️ Phú Quốc</option>
+        <option value="vuquy">🏮 Vu Quy</option>
+      </select>
+      <button id="btnCatVideo" class="btn-sm" type="button" title="Xem toàn bộ Video">🎥 Video</button>
+      <button id="dlBtn" class="btn primary" style="padding:5px 10px;font-size:.78rem" type="button" title="Tải xuống">📥 Tải xuống</button>
+      <input id="q" type="search" placeholder="Tìm tên ảnh..." aria-label="Tìm theo tên ảnh" style="flex:0 1 140px;min-width:100px">
+      <a class="btn-sm" href="https://leminhminhthu.my.canva.site/ngaychungdoi" target="_blank" rel="noopener" title="Thiệp Cưới" aria-label="Thiệp Cưới">💌</a>
+      <button id="shareWeb" class="btn-sm" type="button" title="Chia sẻ web" aria-label="Chia sẻ web">🔗</button>
+      <button id="dashFull" class="btn-sm" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
       <button id="btnVideo" class="btn-sm" type="button" title="Xem thước phim ngày chung đôi">🎬 Thước phim</button>
       <button id="btnMusic1" class="btn-sm" type="button" title="Bật / tắt nhạc nền 1">🎵 Nhạc 1</button>
       <button id="btnMusic2" class="btn-sm" type="button" title="Bật / tắt nhạc nền 2">🎶 Nhạc 2</button>
+      <input id="gridSize" type="range" min="90" max="380" value="220" step="10" aria-label="Cỡ ảnh" title="Cỡ ảnh" style="width:68px;padding:0;border:0;background:transparent;accent-color:var(--ux-accent)">
+      <span id="gridSizeVal" hidden>220px</span>
+      <span id="stats" style="font-size:.75rem;white-space:nowrap"></span>
       <div class="u447">
         <div class="u447-sc">
           <button id="theme" class="u447-b" type="button" role="switch" aria-checked="false" aria-label="Chuyển giao diện sáng / tối">
@@ -359,23 +370,6 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
     </div>
   </div>
 </header>
-
-<nav>
-  <button data-cat="all" class="on">Tất cả</button>
-  <button data-cat="cuoi">💍 Cưới</button>
-  <button data-cat="setup">✨ Setup</button>
-  <button data-cat="pq">🏝️ Phú Quốc</button>
-  <button data-cat="vuquy">🏮 Vu Quy</button>
-  <button data-cat="video">🎥 Video</button>
-  <label class="size-ctrl" title="Điều chỉnh kích thước hiển thị ảnh">
-    <span>Cỡ ảnh</span>
-    <input id="gridSize" type="range" min="90" max="380" value="220" step="10" aria-label="Kích thước ảnh">
-    <span id="gridSizeVal">220px</span>
-  </label>
-  <button id="all">Chọn tất cả</button>
-  <button id="dlAll" class="primary">📥 Tải xuống</button>
-  <span id="stats"></span>
-</nav>
 
 <div id="selbar" hidden>
   <b id="count"></b>
@@ -409,6 +403,15 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
   </div>
   <div class="vm-wrap">
     <iframe id="ytVideoFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Thước phim ngày chung đôi"></iframe>
+  </div>
+</dialog>
+
+<dialog id="dlModal" style="padding:18px 22px;max-width:340px;text-align:center">
+  <strong style="display:block;font-size:1rem;margin-bottom:12px">📥 Tải xuống ảnh &amp; video</strong>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <button id="dlOptAll" class="primary" type="button">Tải tất cả (<span id="dlAllCount">0</span> file)</button>
+    <button id="dlOptSel" type="button">Tải các ô đã chọn (<span id="dlSelCount">0</span> file)</button>
+    <button id="dlOptClose" type="button">Đóng</button>
   </div>
 </dialog>
 
@@ -503,18 +506,29 @@ $('#zip').onclick=async()=>{
   }catch(e){say('Không tạo được ZIP: '+e.message)}
 };
 
-document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{
-  cat=b.dataset.cat;sel.clear();
-  document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));
-  render();
-});
-$('#q').oninput=()=>{sel.clear();render()};
-$('#all').onclick=()=>{view.forEach(f=>sel.add(f.path));render()};
-$('#dlAll').onclick=()=>{
-  if(!view.length)return;
-  if(!sel.size){view.forEach(f=>sel.add(f.path));render();}
-  $('#zip').click();
+$('#catSel').onchange=e=>{cat=e.target.value;sel.clear();$('#btnCatVideo').classList.remove('is-playing');render()};
+$('#btnCatVideo').onclick=()=>{
+  cat=(cat==='video')?$('#catSel').value:'video';
+  $('#btnCatVideo').classList.toggle('is-playing',cat==='video');
+  sel.clear();render();
 };
+$('#q').oninput=()=>{sel.clear();render()};
+$('#dlBtn').onclick=()=>{
+  $('#dlAllCount').textContent=view.length;
+  $('#dlSelCount').textContent=sel.size;
+  $('#dlOptSel').disabled=!sel.size;
+  $('#dlModal').showModal();
+};
+$('#dlOptAll').onclick=()=>{
+  $('#dlModal').close();
+  if(!view.length)return;
+  sel.clear();view.forEach(f=>sel.add(f.path));render();$('#zip').click();
+};
+$('#dlOptSel').onclick=()=>{
+  $('#dlModal').close();
+  if(sel.size)$('#zip').click();
+};
+$('#dlOptClose').onclick=()=>$('#dlModal').close();
 $('#dashFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('#shareWeb').onclick=async()=>{
   const u=location.origin+location.pathname;
