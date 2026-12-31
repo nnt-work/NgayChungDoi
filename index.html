@@ -339,7 +339,7 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
       <input id="q" type="search" placeholder="Tìm theo tên ảnh..." aria-label="Tìm theo tên ảnh">
       <a class="btn primary" href="https://leminhminhthu.my.canva.site/ngaychungdoi" target="_blank" rel="noopener">💌 Thiệp Cưới</a>
       <button id="shareWeb" class="btn-sm" type="button" title="Chia sẻ liên kết trang web">🔗 Chia sẻ web</button>
-      <button id="fullPage" class="btn-sm" type="button" title="Xem toàn màn hình">⛶ Toàn màn hình</button>
+      <button id="dashFull" class="btn-sm" type="button" title="Xem toàn màn hình">⛶ Toàn màn hình</button>
       <button id="btnVideo" class="btn-sm" type="button" title="Xem thước phim ngày chung đôi">🎬 Thước phim ngày chung đôi</button>
       <button id="btnMusic1" class="btn-sm" type="button" title="Bật / tắt nhạc nền 1">🎵 Nhạc nền 1</button>
       <button id="btnMusic2" class="btn-sm" type="button" title="Bật / tắt nhạc nền 2">🎶 Nhạc nền 2</button>
@@ -520,8 +520,12 @@ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{
 });
 $('#q').oninput=()=>{sel.clear();render()};
 $('#all').onclick=()=>{view.forEach(f=>sel.add(f.path));render()};
-$('#dlAll').onclick=()=>{if(!view.length)return;if(!sel.size)view.forEach(f=>sel.add(f.path));render();$('#zip').click()};
-$('#fullPage').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+$('#dlAll').onclick=()=>{
+  if(!view.length)return;
+  if(!sel.size){view.forEach(f=>sel.add(f.path));render();}
+  $('#zip').click();
+};
+$('#dashFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('#shareWeb').onclick=async()=>{
   const u=location.origin+location.pathname;
   try{await navigator.clipboard.writeText(u);say('Đã chép liên kết web! Gửi link này cho bạn bè cùng xem nhé.');}
@@ -539,6 +543,8 @@ const setGridSize=v=>{
 setGridSize(store('gridSize')||(innerWidth<640?140:220));
 gridSize.oninput=e=>setGridSize(e.target.value);
 
+$('#close').onclick=()=>$('#viewer').close();
+$('#viewer').onclose=()=>{$('#stage').replaceChildren();if(document.fullscreenElement)document.exitFullscreen()};
 $('#share').onclick=async()=>{const u=location.origin+location.pathname+'#'+enc(view[cur].path);
   try{await navigator.clipboard.writeText(u);$('#share').textContent='Đã chép';setTimeout(()=>$('#share').textContent='Chia sẻ ảnh',2000)}catch{prompt('Liên kết:',u)}};
 
