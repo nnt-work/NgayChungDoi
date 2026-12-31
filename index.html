@@ -66,6 +66,7 @@ body{
   font:14px/1.55 'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
   min-height:100vh;
   -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
   position:relative;
 }
 body>*:not(#starfield-bg){position:relative;z-index:1}
@@ -95,7 +96,7 @@ body>*:not(#starfield-bg){position:relative;z-index:1}
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;
 }
 #q{
-  cursor:text;flex:0 1 240px;min-width:140px;
+  cursor:text;flex:0 1 210px;min-width:130px;
   background:var(--ux-surface-2);color:var(--ux-ink);
   border:1px solid var(--ux-line-2);border-radius:999px;padding:7px 14px;
   font:inherit;transition:border-color .15s,box-shadow .15s;
@@ -107,28 +108,29 @@ input,select,button,.btn{
   font:inherit;color:var(--ux-ink);
   background:var(--ux-surface-2);
   border:1px solid var(--ux-line-2);
-  border-radius:999px;padding:7px 15px;
+  border-radius:999px;padding:7px 14px;
   cursor:pointer;text-decoration:none;
-  display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;
   transition:background .15s,border-color .15s,transform .15s var(--ux-ease),box-shadow .15s;
 }
-button:hover,.btn:hover,select:hover{
+button:hover,.btn:hover{
   border-color:var(--ux-accent);
   background:var(--ux-surface);
   box-shadow:0 6px 16px -10px var(--ux-shadow-strong);
 }
-button:active,.btn:active{transform:scale(.97)}
+button:active,.btn:active{transform:scale(.96)}
 :focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
-nav .on,.primary{
+.primary{
   background:var(--ux-accent);border-color:var(--ux-accent);
   color:var(--ux-accent-ink);font-weight:600;
 }
-nav .on:hover,.primary:hover{
+.primary:hover{
   background:var(--ux-accent-2);border-color:var(--ux-accent-2);
   color:var(--ux-accent-ink);
 }
 .btn-sm{
-  padding:6px 12px;font-size:.82rem;font-weight:600;
+  padding:7px 13px;font-size:.82rem;font-weight:600;
   background:var(--ux-accent-soft);color:var(--ux-accent);
   border:1px solid var(--ux-line-2);
 }
@@ -143,7 +145,7 @@ nav .on:hover,.primary:hover{
 /* Lucian #419 Hero Section */
 .u419-hero{
   max-width:1280px;margin:0 auto;
-  padding:22px clamp(12px,3vw,28px) 8px;
+  padding:20px clamp(12px,3vw,28px) 6px;
   display:flex;flex-direction:column;align-items:flex-start;gap:8px;
 }
 .u419-pill{
@@ -158,7 +160,7 @@ nav .on:hover,.primary:hover{
   color:var(--ux-accent-ink);font-size:10.5px;font-weight:700;
 }
 .u419-hero h1{
-  margin:2px 0 0;font-size:clamp(1.6rem,3.5vw,2.35rem);line-height:1.15;font-weight:800;letter-spacing:-.03em;
+  margin:2px 0 0;font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.15;font-weight:800;letter-spacing:-.03em;
 }
 .u419-w{display:inline-block;overflow:hidden;vertical-align:top}
 .u419-w>span{
@@ -171,7 +173,7 @@ nav .on:hover,.primary:hover{
   background:linear-gradient(100deg,var(--ux-accent),var(--ux-accent-2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.u419-sub{margin:0;font-size:.92rem;color:var(--ux-ink-2)}
+.u419-sub{margin:0;font-size:.9rem;color:var(--ux-ink-2)}
 
 /* Lucian #447 Day-Night Toggle */
 .u447{position:relative;width:80px;height:34px;flex:none}
@@ -209,7 +211,7 @@ nav .on:hover,.primary:hover{
 .u447-b[aria-checked="true"] .u447-cl{transform:translateY(56px);transition-delay:0s}
 .u447-b[aria-checked="true"] .u447-sr{opacity:1;transform:none;transition-delay:.15s}
 
-/* Filter Nav & Flexible Size Control */
+/* Toolbar & Flexible Size Control */
 nav{
   max-width:1280px;margin:0 auto;
   display:flex;gap:8px;align-items:center;flex-wrap:wrap;
@@ -249,7 +251,8 @@ nav{
   flex:var(--r,1.33) 1 calc(var(--r,1.33) * var(--card-h,220px));
   max-width:100%;
   background:var(--ux-surface-2);border:1px solid var(--ux-line);border-radius:12px;
-  overflow:hidden;content-visibility:auto;
+  overflow:hidden;
+  content-visibility:auto;contain-intrinsic-size:220px 220px;
   transition:transform .2s var(--ux-ease),border-color .2s,box-shadow .2s;
 }
 .card:hover{
@@ -269,9 +272,13 @@ nav{
 .card:hover :is(small,input),.card:focus-within :is(small,input),.card input:checked{opacity:1}
 .card:has(input:checked){box-shadow:0 0 0 3px var(--ux-accent)}
 @media(hover:none){.card :is(small,input){opacity:1}}
-@media(max-width:600px){
+@media(max-width:640px){
   .topbar{position:static}
-  .size-ctrl input[type="range"]{width:80px}
+  .topbar-inner{padding:10px 12px}
+  .top-actions{justify-content:flex-start}
+  #q{flex:1 1 100%}
+  .size-ctrl input[type="range"]{width:84px}
+  #stats{margin-left:0;width:100%}
 }
 
 /* Status */
@@ -302,7 +309,7 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 #info{padding:0 16px;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
 
 /* Video Modal */
-#videoModal{width:min(920px,94vw);padding:0;overflow:hidden}
+#videoModal{width:min(960px,95vw);padding:0;overflow:hidden}
 .vm-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:12px 16px;border-bottom:1px solid var(--ux-line);background:var(--ux-surface-2);
@@ -311,7 +318,7 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 .vm-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .vm-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-/* Hidden YouTube Audio Player */
+/* Hidden YouTube Audio Players */
 #yt-music-holder{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;overflow:hidden}
 
 @media(prefers-reduced-motion:reduce){
@@ -330,8 +337,11 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
     </div>
     <div class="top-actions">
       <input id="q" type="search" placeholder="Tìm theo tên ảnh..." aria-label="Tìm theo tên ảnh">
+      <a class="btn primary" href="https://leminhminhthu.my.canva.site/ngaychungdoi" target="_blank" rel="noopener">💌 Thiệp Cưới</a>
+      <button id="shareWeb" class="btn-sm" type="button" title="Chia sẻ liên kết trang web">🔗 Chia sẻ web</button>
       <button id="btnVideo" class="btn-sm" type="button" title="Xem thước phim ngày chung đôi">🎬 Thước phim ngày chung đôi</button>
-      <button id="btnMusic" class="btn-sm" type="button" title="Bật / tắt nhạc nền">🎵 Nhạc nền</button>
+      <button id="btnMusic1" class="btn-sm" type="button" title="Bật / tắt nhạc nền 1">🎵 Nhạc nền 1</button>
+      <button id="btnMusic2" class="btn-sm" type="button" title="Bật / tắt nhạc nền 2">🎶 Nhạc nền 2</button>
       <div class="u447">
         <div class="u447-sc">
           <button id="theme" class="u447-b" type="button" role="switch" aria-checked="false" aria-label="Chuyển giao diện sáng / tối">
@@ -360,22 +370,19 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 </section>
 
 <nav>
-  <button data-t="" class="on">Tất cả</button>
-  <button data-t="image">Ảnh</button>
-  <button data-t="video">Video</button>
-  <select id="folder" aria-label="Thư mục"></select>
-  <select id="sort" aria-label="Sắp xếp">
-    <option value="az">Tên A–Z</option>
-    <option value="za">Tên Z–A</option>
-    <option value="big">Lớn nhất</option>
-    <option value="small">Nhỏ nhất</option>
-  </select>
+  <button data-cat="all" class="on">Tất cả</button>
+  <button data-cat="cuoi">💍 Ảnh Cưới</button>
+  <button data-cat="setup">✨ Setup</button>
+  <button data-cat="pq">🏝️ Phú Quốc</button>
+  <button data-cat="vuquy">🏮 Vu Quy</button>
+  <button data-cat="video">🎥 Toàn bộ Video</button>
   <label class="size-ctrl" title="Điều chỉnh kích thước hiển thị ảnh">
     <span>Cỡ ảnh</span>
     <input id="gridSize" type="range" min="90" max="380" value="220" step="10" aria-label="Kích thước ảnh">
     <span id="gridSizeVal">220px</span>
   </label>
   <button id="all">Chọn tất cả</button>
+  <button id="dlAll" class="primary">📥 Tải tất cả</button>
   <span id="stats"></span>
 </nav>
 
@@ -417,21 +424,21 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
   </div>
 </dialog>
 
-<div id="yt-music-holder"><div id="yt-music-player"></div></div>
+<div id="yt-music-holder"><div id="yt-music-1"></div><div id="yt-music-2"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script>
 const OWNER='' || location.hostname.split('.')[0];
 const REPO='' || location.pathname.split('/').filter((s,i,a)=>s&&!s.includes('.html'))[0] || location.hostname;
 const DIR='media', API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 const IMG=/\.(jpe?g|png|webp|gif|bmp|tiff?|heic|heif|avif)$/i, VID=/\.(mp4|m4v|mov|webm|mkv|avi|mpe?g|3gp)$/i;
 const $=s=>document.querySelector(s), el=(t,p={})=>Object.assign(document.createElement(t),p);
-let files=[],view=[],type='',cur=0,branch='';const sel=new Set();
+let files=[],view=[],cat='all',cur=0,branch='';const sel=new Set();
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const src=f=>enc(f.path);
 const base=f=>f.path.split('/').pop();
-const dirOf=f=>f.path.slice(0,f.path.lastIndexOf('/'));
 const size=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
 let fade;const say=t=>{$('#msg').textContent=t;clearTimeout(fade);if(/^Đã /.test(t)&&!t.includes('\n'))fade=setTimeout(()=>$('#msg').textContent='',5000)};
 
@@ -447,31 +454,38 @@ async function load(){
     const t=await gh(`/git/trees/${branch}?recursive=1`);
     files=t.tree.filter(x=>x.type==='blob'&&x.path.startsWith(DIR+'/')&&(IMG.test(x.path)||VID.test(x.path)));
     say(files.length?'':'Chưa có file trong thư mục media.');
-    folders();render();
+    render();
     const i=view.findIndex(f=>'#'+enc(f.path)===location.hash);if(i>=0)open(i);
   }catch(e){say('Không đọc được thư viện. '+e.message+`\nĐang tìm repo ${OWNER}/${REPO}.`)}
 }
-function folders(){
-  const s=$('#folder'),old=s.value;s.replaceChildren(new Option('Mọi thư mục',''));
-  [...new Set(files.map(dirOf))].sort().forEach(d=>s.append(new Option(d,d)));
-  s.value=[...s.options].some(o=>o.value===old)?old:'';
+const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;lazy.unobserve(e.target)}}),{rootMargin:'600px'});
+function matchCat(f){
+  if(cat==='all')return true;
+  if(cat==='video')return VID.test(f.path);
+  if(cat==='cuoi')return f.path.startsWith(DIR+'/12-4');
+  if(cat==='setup')return f.path.startsWith(DIR+'/SETUP/');
+  if(cat==='pq')return f.path.startsWith(DIR+'/PQ/');
+  if(cat==='vuquy')return f.path.startsWith(DIR+'/VU_QUY/');
+  return true;
 }
-const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;lazy.unobserve(e.target)}}),{rootMargin:'200px'});
 function render(){
-  const q=$('#q').value.normalize().toLowerCase(),d=$('#folder').value,s=$('#sort').value;
-  view=files.filter(f=>(!type||(type==='image'?IMG:VID).test(f.path))&&(!d||dirOf(f)===d)&&base(f).normalize().toLowerCase().includes(q))
-    .sort((a,b)=>s==='big'?b.size-a.size:s==='small'?a.size-b.size:base(a).localeCompare(base(b),'vi',{numeric:true})*(s==='za'?-1:1));
+  const q=$('#q').value.normalize().toLowerCase();
+  view=files.filter(f=>matchCat(f)&&base(f).normalize().toLowerCase().includes(q))
+    .sort((a,b)=>base(a).localeCompare(base(b),'vi',{numeric:true}));
   lazy.disconnect();
-  $('#stats').textContent=`${files.filter(f=>IMG.test(f.path)).length} ảnh, ${files.filter(f=>VID.test(f.path)).length} video, ${size(files.reduce((a,f)=>a+f.size,0))}`;
+  $('#stats').textContent=`${files.filter(f=>IMG.test(f.path)).length} ảnh, ${files.filter(f=>VID.test(f.path)).length} video`;
   $('#grid').replaceChildren(...view.map((f,i)=>{
     const c=el('div',{className:'card'}),b=el('button',{title:base(f),onclick:()=>open(i)});
-    const m=VID.test(f.path)?el('video',{muted:true,preload:'metadata',playsInline:true}):el('img',{alt:base(f)});
+    const m=VID.test(f.path)?el('video',{muted:true,preload:'metadata',playsInline:true}):el('img',{alt:base(f),loading:'lazy',decoding:'async'});
     const fit=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;if(w&&h)c.style.setProperty('--r',Math.min(2.4,Math.max(.56,w/h)))};
     m.onload=m.onloadedmetadata=fit;m.dataset.src=src(f)+(VID.test(f.path)?'#t=0.1':'');lazy.observe(m);b.append(m);
     const box=el('input',{type:'checkbox',checked:sel.has(f.path),ariaLabel:'Chọn '+base(f)});
     box.onchange=()=>{box.checked?sel.add(f.path):sel.delete(f.path);bar()};
     c.append(b,el('small',{textContent:`${VID.test(f.path)?'▶ ':''}${base(f)} (${size(f.size)})`}),box);return c}));
   bar();
+  if(window.anime&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    anime({targets:'#grid .card',opacity:[0,1],translateY:[12,0],scale:[.97,1],delay:anime.stagger(18,{from:'first',start:20}),duration:420,easing:'easeOutExpo'});
+  }
 }
 function bar(){$('#selbar').hidden=!sel.size;$('#count').textContent=`Đã chọn ${sel.size} file`}
 function open(i){
@@ -506,9 +520,19 @@ $('#zip').onclick=async()=>{
   }catch(e){say('Không tạo được ZIP: '+e.message)}
 };
 
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;sel.clear();document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));render()});
-$('#q').oninput=$('#folder').onchange=()=>{sel.clear();render()};$('#sort').onchange=render;
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{
+  cat=b.dataset.cat;sel.clear();
+  document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+});
+$('#q').oninput=()=>{sel.clear();render()};
 $('#all').onclick=()=>{view.forEach(f=>sel.add(f.path));render()};
+$('#dlAll').onclick=()=>{if(!view.length)return;sel.clear();view.forEach(f=>sel.add(f.path));render();$('#zip').click()};
+$('#shareWeb').onclick=async()=>{
+  const u=location.origin+location.pathname;
+  try{await navigator.clipboard.writeText(u);say('Đã chép liên kết web! Gửi link này cho bạn bè cùng xem nhé.');}
+  catch{prompt('Liên kết web:',u)}
+};
 $('#clear').onclick=()=>{sel.clear();render()};
 
 /* Flexible Grid Size */
@@ -518,7 +542,7 @@ const setGridSize=v=>{
   gridSize.value=v;gridSizeVal.textContent=v+'px';
   store('gridSize',v);
 };
-setGridSize(store('gridSize')||220);
+setGridSize(store('gridSize')||(innerWidth<640?140:220));
 gridSize.oninput=e=>setGridSize(e.target.value);
 
 let timer=0;
@@ -546,48 +570,58 @@ addEventListener('keydown',e=>{if(!$('#viewer').open||e.target.matches('video,se
 let x=null;$('#stage').ontouchstart=e=>x=e.target.matches('.fit')&&e.touches.length===1?e.touches[0].clientX:null;
 $('#stage').ontouchend=e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60)open(cur+(d<0?1:-1))};
 
-/* Video Modal: Thước phim ngày chung đôi */
+/* Video Modal: Thước phim ngày chung đôi (HD 1080p) */
 const videoModal=$('#videoModal'),ytFrame=$('#ytVideoFrame');
 $('#btnVideo').onclick=()=>{
-  ytFrame.src='https://www.youtube.com/embed/ypF0vOyYiMY?autoplay=1&rel=0';
+  ytFrame.src='https://www.youtube.com/embed/ypF0vOyYiMY?autoplay=1&rel=0&vq=hd1080&hd=1&modestbranding=1';
   videoModal.showModal();
 };
 $('#closeVideo').onclick=()=>videoModal.close();
 videoModal.onclose=()=>{ytFrame.src=''};
 
-/* Music Toggle: YouTube Audio Player */
-let ytPlayer=null,musicReady=false,musicPlaying=false,wantPlay=false;
-const btnMusic=$('#btnMusic');
-function updateMusicBtn(){
-  btnMusic.classList.toggle('is-playing',musicPlaying);
-  btnMusic.textContent=musicPlaying?'🔊 Đang phát nhạc':'🎵 Nhạc nền';
+/* 2 Music Players: Nhạc nền 1 (8sVHuRs0JO4) & Nhạc nền 2 (RVPaGm4M93M) */
+const SONGS=[
+  {id:'8sVHuRs0JO4',elId:'yt-music-1',btn:$('#btnMusic1'),label:'🎵 Nhạc nền 1',player:null,ready:false,playing:false,want:false},
+  {id:'RVPaGm4M93M',elId:'yt-music-2',btn:$('#btnMusic2'),label:'🎶 Nhạc nền 2',player:null,ready:false,playing:false,want:false}
+];
+function updateMusicBtns(){
+  SONGS.forEach(s=>{
+    s.btn.classList.toggle('is-playing',s.playing);
+    s.btn.textContent=s.playing?`🔊 Đang phát ${s.label.slice(2)}`:s.label;
+  });
 }
 window.onYouTubeIframeAPIReady=function(){
-  ytPlayer=new YT.Player('yt-music-player',{
-    height:'1',width:'1',
-    videoId:'8sVHuRs0JO4',
-    playerVars:{autoplay:0,loop:1,playlist:'8sVHuRs0JO4',controls:0},
-    events:{
-      onReady:()=>{musicReady=true;if(wantPlay){ytPlayer.playVideo();wantPlay=false}},
-      onStateChange:e=>{
-        musicPlaying=(e.data===YT.PlayerState.PLAYING);
-        updateMusicBtn();
+  SONGS.forEach(s=>{
+    s.player=new YT.Player(s.elId,{
+      height:'1',width:'1',videoId:s.id,
+      playerVars:{autoplay:0,loop:1,playlist:s.id,controls:0},
+      events:{
+        onReady:()=>{s.ready=true;if(s.want){s.player.playVideo();s.want=false}},
+        onStateChange:e=>{
+          s.playing=(e.data===YT.PlayerState.PLAYING);
+          if(s.playing)SONGS.forEach(o=>{if(o!==s&&o.playing&&o.player)o.player.pauseVideo()});
+          updateMusicBtns();
+        }
       }
-    }
+    });
   });
 };
-btnMusic.onclick=()=>{
-  if(!window.YT){
-    wantPlay=true;
-    btnMusic.textContent='⏳ Đang tải nhạc...';
-    const s=document.createElement('script');
-    s.src='https://www.youtube.com/iframe_api';
-    document.head.appendChild(s);
-    return;
-  }
-  if(!musicReady){wantPlay=!wantPlay;return}
-  if(musicPlaying){ytPlayer.pauseVideo()}else{ytPlayer.playVideo()}
-};
+SONGS.forEach(s=>{
+  s.btn.onclick=()=>{
+    if(!window.YT){
+      SONGS.forEach(o=>o.want=(o===s));
+      s.btn.textContent='⏳ Đang tải...';
+      const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+      return;
+    }
+    if(!s.ready){s.want=!s.want;return}
+    if(s.playing){s.player.pauseVideo()}
+    else{
+      SONGS.forEach(o=>{if(o!==s&&o.playing&&o.player)o.player.pauseVideo()});
+      s.player.playVideo();
+    }
+  };
+});
 
 load();
 </script>
