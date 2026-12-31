@@ -80,26 +80,26 @@ body>*:not(#starfield-bg){position:relative;z-index:1}
   border-bottom:1px solid var(--ux-line);
 }
 .topbar-inner{
-  max-width:1280px;margin:0 auto;
-  padding:10px clamp(12px,3vw,28px);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  max-width:1400px;margin:0 auto;
+  padding:8px clamp(10px,2vw,22px);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
 }
 .brand{
-  display:flex;align-items:center;gap:9px;
-  font-weight:700;font-size:1.05rem;letter-spacing:-.02em;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+  font-weight:700;font-size:.96rem;letter-spacing:-.02em;white-space:nowrap;
 }
 .brand-tag{
-  font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;
   background:var(--ux-accent-soft);color:var(--ux-accent);border:1px solid var(--ux-line);
 }
 .top-actions{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;justify-content:flex-end;
 }
 #q{
-  cursor:text;flex:0 1 210px;min-width:130px;
+  cursor:text;flex:0 1 170px;min-width:110px;
   background:var(--ux-surface-2);color:var(--ux-ink);
-  border:1px solid var(--ux-line-2);border-radius:999px;padding:7px 14px;
-  font:inherit;transition:border-color .15s,box-shadow .15s;
+  border:1px solid var(--ux-line-2);border-radius:999px;padding:5px 12px;
+  font:inherit;font-size:.82rem;transition:border-color .15s,box-shadow .15s;
 }
 #q:focus{outline:none;border-color:var(--ux-accent);box-shadow:0 0 0 3px var(--ux-accent-soft)}
 
@@ -130,7 +130,7 @@ button:active,.btn:active{transform:scale(.96)}
   color:var(--ux-accent-ink);
 }
 .btn-sm{
-  padding:7px 13px;font-size:.82rem;font-weight:600;
+  padding:5px 10px;font-size:.78rem;font-weight:600;
   background:var(--ux-accent-soft);color:var(--ux-accent);
   border:1px solid var(--ux-line-2);
 }
@@ -213,10 +213,11 @@ button:active,.btn:active{transform:scale(.96)}
 
 /* Toolbar & Flexible Size Control */
 nav{
-  max-width:1280px;margin:0 auto;
-  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
-  padding:10px clamp(12px,3vw,28px) 14px;
+  max-width:1400px;margin:0 auto;
+  display:flex;gap:6px;align-items:center;flex-wrap:wrap;
+  padding:8px clamp(10px,2vw,22px) 10px;
 }
+nav button,nav .btn{padding:5px 11px;font-size:.8rem}
 .size-ctrl{
   display:inline-flex;align-items:center;gap:8px;
   padding:5px 12px;border-radius:999px;
@@ -337,12 +338,12 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
     </div>
     <div class="top-actions">
       <input id="q" type="search" placeholder="Tìm theo tên ảnh..." aria-label="Tìm theo tên ảnh">
-      <a class="btn primary" href="https://leminhminhthu.my.canva.site/ngaychungdoi" target="_blank" rel="noopener">💌 Thiệp Cưới</a>
-      <button id="shareWeb" class="btn-sm" type="button" title="Chia sẻ liên kết trang web">🔗 Chia sẻ web</button>
+      <a class="btn primary" style="padding:5px 11px;font-size:.78rem" href="https://leminhminhthu.my.canva.site/ngaychungdoi" target="_blank" rel="noopener">💌 Thiệp Cưới</a>
+      <button id="shareWeb" class="btn-sm" type="button" title="Chia sẻ liên kết trang web">🔗 Chia sẻ</button>
       <button id="dashFull" class="btn-sm" type="button" title="Xem toàn màn hình">⛶ Toàn màn hình</button>
-      <button id="btnVideo" class="btn-sm" type="button" title="Xem thước phim ngày chung đôi">🎬 Thước phim ngày chung đôi</button>
-      <button id="btnMusic1" class="btn-sm" type="button" title="Bật / tắt nhạc nền 1">🎵 Nhạc nền 1</button>
-      <button id="btnMusic2" class="btn-sm" type="button" title="Bật / tắt nhạc nền 2">🎶 Nhạc nền 2</button>
+      <button id="btnVideo" class="btn-sm" type="button" title="Xem thước phim ngày chung đôi">🎬 Thước phim</button>
+      <button id="btnMusic1" class="btn-sm" type="button" title="Bật / tắt nhạc nền 1">🎵 Nhạc 1</button>
+      <button id="btnMusic2" class="btn-sm" type="button" title="Bật / tắt nhạc nền 2">🎶 Nhạc 2</button>
       <div class="u447">
         <div class="u447-sc">
           <button id="theme" class="u447-b" type="button" role="switch" aria-checked="false" aria-label="Chuyển giao diện sáng / tối">
@@ -359,24 +360,13 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
   </div>
 </header>
 
-<section class="u419-hero">
-  <span class="u419-pill"><b>Album</b><span>Kỷ niệm 12-4 Minh - Thư</span></span>
-  <h1>
-    <span class="u419-w"><span style="--i:0">Khoảnh</span></span>
-    <span class="u419-w"><span style="--i:1">khắc</span></span>
-    <span class="u419-w"><span style="--i:2">ngày</span></span>
-    <span class="u419-w gr"><span style="--i:3">chung đôi</span></span>
-  </h1>
-  <p class="u419-sub">Kéo thanh kích thước bên dưới để xem nhiều ảnh cùng lúc hoặc phóng to từng tấm tùy thích.</p>
-</section>
-
 <nav>
   <button data-cat="all" class="on">Tất cả</button>
-  <button data-cat="cuoi">💍 Ảnh Cưới</button>
+  <button data-cat="cuoi">💍 Cưới</button>
   <button data-cat="setup">✨ Setup</button>
   <button data-cat="pq">🏝️ Phú Quốc</button>
   <button data-cat="vuquy">🏮 Vu Quy</button>
-  <button data-cat="video">🎥 Toàn bộ Video</button>
+  <button data-cat="video">🎥 Video</button>
   <label class="size-ctrl" title="Điều chỉnh kích thước hiển thị ảnh">
     <span>Cỡ ảnh</span>
     <input id="gridSize" type="range" min="90" max="380" value="220" step="10" aria-label="Kích thước ảnh">
